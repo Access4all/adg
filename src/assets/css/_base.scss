@@ -114,7 +114,7 @@ p img {
     font-weight: bold;
 
     &::after {
-      content: ':';
+      content: ':' / '';
     }
   }
 }
