@@ -28,12 +28,14 @@ With a proper trap:
 - `Tab` moves through the controls inside the dialog.
 - After the last control, the next `Tab` moves to the browser UI, often the address bar.
 - `Shift + Tab` on the first control does the same.
-- Tabbing back from the browser UI into the page returns straight to the dialog, because the background remains skipped.
+- Tabbing back from the browser UI into the page usually returns straight to the dialog, because the background remains skipped.
 - `Esc` closes the dialog. On a `<dialog>`, that key fires [`cancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event). A back gesture on many phones fires the same event.
 
 Users can open a new tab or copy the URL with the dialog still open.
 
 `Ctrl + L` on Windows and `Command + L` on macOS also focus the address bar, and so does `F6`. See [How to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/). Some users only know `Tab`, so `Tab` must reach the browser UI on its own.
+
+The exact behaviour depends on the browser. In Safari, `Tab` does not reach the address bar by default. Users need `Option + Tab` or the setting "Press Tab to highlight each item on a webpage".
 
 The W3C Accessible Platform Architectures Working Group kept this behaviour for the native `<dialog>`. See the [APA comment on WHATWG HTML issue 8339](https://github.com/whatwg/html/issues/8339#issuecomment-1822591131).
 
@@ -62,11 +64,11 @@ dialog.addEventListener('keydown', event => {
 
 The wrap was a workaround from before `inert` and `<dialog>`. It kept focus off the page behind the dialog, and it blocked the browser UI.
 
-WCAG guidelines apply only to the web page itself, not the browser UI. WCAG does not require the wrap. The example in [Understanding 2.1.2: No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) is informative only. The [APG modal dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/) still wraps `Tab`, because it shows a custom ARIA dialog from before [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert). Leave that wrap off a native modal.
+WCAG guidelines apply only to the web page itself, not the browser UI. WCAG does not require the wrap. The example in [Understanding 2.1.2: No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) is informative only. The [APG modal dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/) still wraps `Tab`. It demonstrates a custom ARIA dialog, written before [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert) and `<dialog>` were widely supported. See the [comment by Scott O'Hara on WHATWG HTML issue 8339](https://github.com/whatwg/html/issues/8339#issuecomment-1263470105). Leave that wrap off a native modal.
 
 ### Packages that still wrap `Tab`
 
-Many packages still use this loop. Press `Tab` on the last control. If focus jumps straight back to the first control, the package is wrapping `Tab`.
+Many packages use this loop by default (this can change between versions). Press `Tab` on the last control. If focus jumps straight back to the first control, the package is wrapping `Tab`.
 
 - [`focus-trap`](https://github.com/focus-trap/focus-trap) cycles inside the trap.
 - [Radix UI Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) traps focus when `modal` is `true` (the default).
@@ -86,7 +88,7 @@ For a modal:
 
 `showModal()` places focus for you. It focuses the first focusable element in the dialog. Set `autofocus` on another control to override that. Set `autofocus` on the `<dialog>` to focus the dialog itself. On close, focus returns to the control that was focused before. See the [dialog focusing steps](https://html.spec.whatwg.org/multipage/interactive-elements.html#dialog-focusing-steps).
 
-A custom dialog still needs its own focus script. See [How to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/#focus-management). Set `inert` on the rest of the page, and still leave `Tab` alone.
+A custom dialog still needs its own focus script and its own `Esc` handler. See [How to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/#focus-management). Set `inert` on the rest of the page, and still leave `Tab` alone.
 
 `Esc` and a mobile back gesture fire [`cancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event), then the dialog closes and fires [`close`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event). Call `preventDefault()` on `cancel` to keep the dialog open (for example, to ask the user to confirm unsaved changes first). `dialog.close()` fires `close` only.
 
