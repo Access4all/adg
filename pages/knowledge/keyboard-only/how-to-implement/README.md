@@ -84,9 +84,9 @@ $("button#show-dialog").click(function() {
 
 Dialogs typically sit on top of the page's other content, often darkening the background. Keeping the focus in the background after opening a dialog is nasty for keyboard users. Take care that this does not happen again while the user interacts with the dialog.
 
-Make the rest of the page inert while the dialog is open. A native `<dialog>` does this when opened with `showModal()`. Keyboard focus then stays on the dialog's controls. `Tab` can still move on to the browser UI, for example the address bar.
+Make the rest of the page inert while the dialog is open. A native `<dialog>` does this when opened with `showModal()`. Keyboard focus then stays on the dialog's controls, and `Tab` can usually move on to the browser UI.
 
-Avoid a strict loop that cancels `Tab` on the last control and jumps back to the first. That older technique blocks the browser UI. For the full explanation, read [Focus traps](/knowledge/keyboard-only/focus-trap/).
+Custom dialogs often wrap `Tab` from the last control back to the first instead. Both approaches are common; the native one keeps the browser UI reachable with `Tab`. Read [Focus traps](/knowledge/keyboard-only/focus-trap/) for the trade-offs.
 
 A close button at the bottom of a long dialog is still useful. Users can reach it without tabbing backwards through the whole dialog.
 

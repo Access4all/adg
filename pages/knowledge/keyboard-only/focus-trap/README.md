@@ -5,46 +5,29 @@ position: 5
 
 # Focus traps
 
-**A focus trap keeps keyboard focus inside one part of the page and off the rest. Users must still reach the browser UI.**
+**A focus trap keeps keyboard focus inside a modal dialog and off the page behind it. There are two common ways to build one.**
 
 [[_TOC_]]
 
 ## What the trap is for
 
-A modal sits on top of the page. The content behind it is unavailable.
+A modal sits on top of the page. The content behind it is unavailable. Without a trap, `Tab` lands on covered links and buttons behind the dialog, which is confusing.
 
-Without a trap, `Tab` lands on links and buttons behind the dialog. Those controls are covered. Focusing them is confusing.
+WCAG does not prescribe how the trap works. [SC 2.1.2 No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) only requires that users can leave it, for example with `Esc` or a close button.
 
-The trap keeps the page's tab order inside the dialog until it closes.
+## Two variants
 
-## The browser UI stays reachable
+### Native: page inert, browser UI reachable
 
-The address bar, tabs, and menus belong to the browser. They are not part of the page.
+A `<dialog>` opened with [`showModal()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal) makes the rest of the page [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert). `Tab` moves through the dialog's controls. After the last control, the browser follows [sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation) and usually moves focus to its own UI, for example the address bar. Tabbing back into the page returns to the dialog.
 
-A mouse user can click the address bar while a modal is open. A keyboard user needs the same access.
+This is the default behaviour of the native `<dialog>`. It lets keyboard users open a new tab or copy the URL while the dialog is open. The W3C Accessible Platform Architectures Working Group recommends keeping it (see the [APA comment on WHATWG HTML issue 8339](https://github.com/whatwg/html/issues/8339#issuecomment-1822591131)).
 
-With a proper trap:
+Details vary by browser. In Safari, for example, `Tab` does not reach the address bar by default.
 
-- `Tab` moves through the controls inside the dialog.
-- After the last control, the next `Tab` moves to the browser UI, often the address bar.
-- `Shift + Tab` on the first control does the same.
-- Tabbing back from the browser UI into the page usually returns straight to the dialog, because the background remains skipped.
-- `Esc` closes the dialog. On a `<dialog>`, that key fires [`cancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event). A back gesture on many phones fires the same event.
+### Scripted: `Tab` wraps inside the dialog
 
-Users can open a new tab or copy the URL with the dialog still open.
-
-`Ctrl + L` on Windows and `Command + L` on macOS also focus the address bar, and so does `F6`. See [How to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/). Some users only know `Tab`, so `Tab` must reach the browser UI on its own.
-
-The exact behaviour depends on the browser. In Safari, `Tab` does not reach the address bar by default. Users need `Option + Tab` or the setting "Press Tab to highlight each item on a webpage".
-
-The W3C Accessible Platform Architectures Working Group kept this behaviour for the native `<dialog>`. See the [APA comment on WHATWG HTML issue 8339](https://github.com/whatwg/html/issues/8339#issuecomment-1822591131).
-
-## The outdated strict loop
-
-Older scripts wrapped focus by hand:
-
-- On the last control, the script cancelled `Tab` and focused the first control.
-- On the first control, the script cancelled `Shift + Tab` and focused the last control.
+A script cancels `Tab` on the last control and focuses the first one, and vice versa for `Shift + Tab`:
 
 ```javascript
 dialog.addEventListener('keydown', event => {
@@ -60,54 +43,24 @@ dialog.addEventListener('keydown', event => {
 })
 ```
 
-`preventDefault()` stops the browser. `Tab` never reaches the address bar.
+This variant is still widespread. The [APG modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) describes it, and packages such as [`focus-trap`](https://github.com/focus-trap/focus-trap) use it. It was the practical way to keep focus off the background before `inert` and `<dialog>` were widely supported.
 
-The wrap was a workaround from before `inert` and `<dialog>`. It kept focus off the page behind the dialog, and it blocked the browser UI.
+The trade-off: `Tab` alone never reaches the browser UI. Users need shortcuts like `Ctrl + L` / `Command + L` or `F6` (see [How to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/)).
 
-WCAG guidelines apply only to the web page itself, not the browser UI. WCAG does not require the wrap. The example in [Understanding 2.1.2: No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) is informative only. The [APG modal dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/) still wraps `Tab`. It demonstrates a custom ARIA dialog, written before [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert) and `<dialog>` were widely supported. See the [comment by Scott O'Hara on WHATWG HTML issue 8339](https://github.com/whatwg/html/issues/8339#issuecomment-1263470105). Leave that wrap off a native modal.
+## Recommendation
 
-### Packages that still wrap `Tab`
-
-Many packages use this loop by default (this can change between versions). Press `Tab` on the last control. If focus jumps straight back to the first control, the package is wrapping `Tab`.
-
-- [`focus-trap`](https://github.com/focus-trap/focus-trap) cycles inside the trap.
-- [Radix UI Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) traps focus when `modal` is `true` (the default).
-- [Material UI Modal](https://mui.com/material-ui/react-modal/#focus-trap) pulls focus back into the modal.
-
-Use a native `<dialog>` with `showModal()` when the package can render one.
-
-## How to do it
-
-Let the browser move focus. After the controls in the document, `Tab` continues to the browser UI. See [Sequential focus navigation](https://html.spec.whatwg.org/multipage/interaction.html#sequential-focus-navigation).
-
-For a modal:
-
-1. Open it with [`showModal()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal), or with the command `show-modal`.
-2. The browser marks the rest of the page [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert) (making background content non-interactive).
-3. Do not handle `Tab` in script.
-
-`showModal()` places focus for you. It focuses the first focusable element in the dialog. Set `autofocus` on another control to override that. Set `autofocus` on the `<dialog>` to focus the dialog itself. On close, focus returns to the control that was focused before. See the [dialog focusing steps](https://html.spec.whatwg.org/multipage/interactive-elements.html#dialog-focusing-steps).
-
-A custom dialog still needs its own focus script and its own `Esc` handler. See [How to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/#focus-management). Set `inert` on the rest of the page, and still leave `Tab` alone.
-
-`Esc` and a mobile back gesture fire [`cancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event), then the dialog closes and fires [`close`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event). Call `preventDefault()` on `cancel` to keep the dialog open (for example, to ask the user to confirm unsaved changes first). `dialog.close()` fires `close` only.
-
-A close button at the bottom of a long dialog is still useful.
+- Prefer a native `<dialog>` with `showModal()` (or the command `show-modal`). There is no need to add a `Tab` wrap on top of it.
+- `showModal()` focuses the first focusable element, or the element with `autofocus`. On close, focus returns to the previously focused control. See the [dialog focusing steps](https://html.spec.whatwg.org/multipage/interactive-elements.html#dialog-focusing-steps).
+- `Esc` fires [`cancel`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event), then [`close`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event). Call `preventDefault()` on `cancel` to keep the dialog open, for example to confirm unsaved changes.
+- A custom dialog needs its own focus management and `Esc` handler. Set `inert` on the rest of the page. Whether you also wrap `Tab` is a design decision. See [How to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/#focus-management).
+- A close button at the bottom of a long dialog helps in both variants.
 
 ## Examples
 
-Proper trap. `Tab` skips the rest of the page and can still reach the browser UI:
-
-- [Modal dialog](/examples/widgets/dialog/#modal-dialog) in this guide
-- [MDN: `showModal()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal)
-- [MDN: the dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
+- [Modal dialog](/examples/widgets/dialog/#modal-dialog) (native, this guide)
+- [Custom modal dialog (legacy)](/examples/widgets/dialog/#custom-modal-dialog-legacy) (scripted wrap, this guide)
+- [APG: Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/) (scripted wrap)
 - [There is No Need to Trap Focus on a Dialog Element (CSS-Tricks)](https://css-tricks.com/there-is-no-need-to-trap-focus-on-a-dialog-element/)
-
-Strict loop. These cancel `Tab` at the edges of the dialog:
-
-- [Custom modal dialog (legacy)](/examples/widgets/dialog/#custom-modal-dialog-legacy) in this guide
-- [APG: Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/)
-- [Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
 ## You could also be interested in
 
