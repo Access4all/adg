@@ -75,7 +75,9 @@
       background-color: var(--theme-main-color-inverse, $c-white);
       border: 1px solid var(--theme-color-dark);
 
+      // The focusable `pre` owns horizontal scrolling so arrow keys work.
       code {
+        overflow: visible;
         font-size: 0.9em;
         font-weight: 500;
       }
