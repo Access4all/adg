@@ -107,6 +107,12 @@ As soon as the user closes the dialog, the focus needs to be set back to the ele
 
 In some cases, the initial element may not be available anymore. For example, in a shopping cart, when removing an item opens a dialog, asking "Are you sure you want to delete this item?". If confirmed, the page would do some AJAX, removing the item from the page, then closing the confirmation dialog. In this case, you should place the focus somewhere that is still reasonable to the user. For example, place it on the next item's remove button. Or if you are displaying some notification like "Item successfully removed from shopping cart" or "No items left in shopping cart".
 
+### Focus after a filtered row disappears
+
+When a status change removes the focused row from a filtered table, move focus to a control that lets the user continue. If the filter hides the last row, returning focus to the filter gives the user a way to show the rows again. Keep focus on the row control when the same action leaves it available.
+
+Try this with the [sample request table](https://spreadsheettoapp.ai/spreadsheet-app-examples#service-requests). Turn on **Urgent unresolved only**, then change **Status for SR-104** to **Resolved**. The last row disappears and focus returns to the filter. Press `Tab` to check that you can reach **Reset**. Repeat with the filter off and check that focus stays on the status control.
+
 ### Be careful with setting focus
 
 Only set focus if it clearly is not feasible to leave it where it currently is. So you never want to bug your users by moving focus around nervously!
