@@ -7,81 +7,79 @@ position: 1
 
 **Many users control a computer using keyboard only, so no mouse or similar pointing device is available. Thus, it's crucial that any software (including websites) is operable by keyboard only. This does not only benefit disabled users, but also power users.**
 
-Are you here to make a website work without a mouse? Then go straight to [how to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/) or [how to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/).
+Do you want to make a website work without a mouse? Then start here:
+
+<div class="cardmenu-default">
+<ul class="cardmenu--list">
+  <li class="cardmenu--list--item">
+    <a class="cardmenu--card--link" href="/knowledge/keyboard-only/browsing-websites/">
+      <span class="cardmenu--card cardmenu--card-default">
+        <span class="cardmenu--card--inner">
+          <strong class="cardmenu--card--label">Browsing websites</strong>
+          <span class="cardmenu--card--lead">Learn how to use a website with a keyboard only.</span>
+        </span>
+      </span>
+    </a>
+  </li>
+  <li class="cardmenu--list--item">
+    <a class="cardmenu--card--link" href="/knowledge/keyboard-only/how-to-implement/">
+      <span class="cardmenu--card cardmenu--card-default">
+        <span class="cardmenu--card--inner">
+          <strong class="cardmenu--card--label">How to implement</strong>
+          <span class="cardmenu--card--lead">Learn how to make your website ready for keyboard only usage.</span>
+        </span>
+      </span>
+    </a>
+  </li>
+</ul>
+</div>
 
 [[_TOC_]]
 
 ## Keyboard shortcuts
 
-Keyboard shortcuts trigger certain functionalities, be it system wide or application specific. Usually, they are combinations of at least one modifier key and any other key. Typical modifier keys are:
-
-- On Windows: `Windows`, `Ctrl`, `Alt`, and `Shift`
-- On macOS: `Command`, `Control`, `Option`, and `Shift`
-
-The following lists show some well known shortcuts for Windows and macOS. Similar shortcuts exist for Linux and other systems.
+Most keyboard shortcuts combine a modifier key (for example `Ctrl` or `Command`) with another key. The following lists show well known shortcuts for Windows and macOS. Similar shortcuts exist for Linux and other systems.
 
 ### System wide shortcuts
 
-#### System wide shortcuts on Windows
+- Open the Start menu: `Windows` (macOS: `Command + Space` for the Spotlight search)
+- Switch between open windows: `Alt + Tab` (macOS: `Command + Tab` for applications)
+- Focus the application menu: `Alt` (macOS: `Control + F2`)
+- Jump to the next control: `Tab`
+- Activate the focused control: `Space`, often also `Enter`
+- Confirm a dialog: `Enter` (macOS: `Return`)
+- Cancel a dialog: `Esc`
+- Open the Task Manager: `Ctrl + Shift + Esc` (macOS: `Option + Command + Esc` to force an application to quit)
+- Open the security screen: `Ctrl + Alt + Del` (macOS: `Control + Command + Q` to lock the screen)
 
-- `Windows`: Toggle the Start menu
-- `Alt + Tab`: Switch between open windows
-- `Alt`: Focus the menu of the current application (if available)
-- `Tab`: Jump between focusable controls
-- `Enter`: Confirm something (for example close a dialog and apply changes)
-- `Space`: Activate the focused control (often used interchangeably with `Enter`)
-- `Esc`: Cancel something (for example close a dialog without applying changes)
-- `Ctrl + Shift + Esc`: Open the Task Manager
-- `Ctrl + Alt + Del`: Open the security screen (for example to lock the computer or to sign out)
+Once the focus is in a menu, use the arrow keys to browse it.
 
-#### System wide shortcuts on macOS
+**Notice for macOS:**
 
-- `Command + Space`: Toggle the Spotlight search
-- `Command + Tab`: Switch between open applications
-- `Control + F2`: Focus the menu bar (on many keyboards, you also need to press `Fn`)
-- `Tab`: Jump between focusable controls
-- `Return`: Confirm something (for example close a dialog and apply changes)
-- `Space`: Activate the focused control
-- `Esc`: Cancel something (for example close a dialog without applying changes)
-- `Option + Command + Esc`: Force an application to quit
-
-**Notice:** by default, `Tab` may skip some controls on macOS, for example buttons. To reach more of them, turn on "Keyboard navigation" in `System Settings` -> `Keyboard`. To control the whole system by keyboard, turn on "Full Keyboard Access" in `System Settings` -> `Accessibility` -> `Keyboard`.
-
-Once the focus is in a menu, use the arrow keys to browse it. Press `Enter` (or `Return` on macOS) to activate the focused item.
+- `Tab` may skip some controls, for example buttons. To reach more of them, turn on "Keyboard navigation" in `System Settings` -> `Keyboard`.
+- To control the whole system by keyboard, turn on "Full Keyboard Access" in `System Settings` -> `Accessibility` -> `Keyboard`.
+- On many keyboards, you need to press `Fn` together with `Control + F2`.
 
 ### Application specific shortcuts
 
-Most of the following shortcuts are common to a wide set of applications.
+On macOS, press `Command` instead of `Ctrl`.
 
-#### Application specific shortcuts on Windows
+- Copy: `Ctrl + C`
+- Paste: `Ctrl + V`
+- Find: `Ctrl + F`
+- Save: `Ctrl + S`
+- Open: `Ctrl + O`
+- Open tab: `Ctrl + T`
+- Close window (or tab): `Ctrl + W`
+- Exit application: `Alt + F4` (macOS: `Command + Q`)
 
-- `Ctrl + C`: Copy
-- `Ctrl + V`: Paste
-- `Ctrl + F`: Find
-- `Ctrl + S`: Save
-- `Ctrl + O`: Open
-- `Ctrl + T`: Open tab
-- `Ctrl + W`: Close window (or tab)
-- `Alt + F4`: Exit application
-
-#### Application specific shortcuts on macOS
-
-- `Command + C`: Copy
-- `Command + V`: Paste
-- `Command + F`: Find
-- `Command + S`: Save
-- `Command + O`: Open
-- `Command + T`: Open tab
-- `Command + W`: Close window (or tab)
-- `Command + Q`: Exit application
-
-These lists are far from complete. Each application may offer additional shortcuts. You usually find them to the right of a menu item:
+Applications often show more shortcuts to the right of their menu items:
 
 ![Example of an edit menu: each item shows its shortcut on the right, for example "Ctrl+C" next to "Copy"](_media/edit-menu-with-shortcuts.png)
 
 ### Quick keys
 
-In some Windows menus, a specific character of an item name is __underlined__: if the menu is open and focused, this means you can quickly activate the item using this key.
+In some Windows menus, one character of an item name is __underlined__. Press this key to activate the item while the menu is open.
 
 ![Preferences menu of NVDA](_media/preferences-menu-of-nvda.png)
 
@@ -92,23 +90,19 @@ macOS menus do not have quick keys. Instead, type the first letters of an item's
 Many users do not use a mouse (or similar pointing device):
 
 - Either they cannot control one due to a motor impairment.
-- Or they simply do not want to control one as they are power users (see below).
+- Or they are power users and simply do not want to (see below).
 
 ## Keyboard only navigation
 
-Computers (and all their standard software) can be controlled without a pointing device (for example a mouse) by using system wide and application specific keyboard shortcuts and quick keys.
+Some users cannot control a common keyboard either. They use special input devices, for example "switches" with only a few buttons. Most of these devices mimic a default keyboard.
 
-Even for users who are not able to control a common keyboard, there are various special input devices. Sometimes called "switches", they are tailored to the needs of different user groups. The complexity of these devices varies a lot, some of them having only a few buttons. But in general they are "mimicking" default keyboards and offer similar interaction opportunities.
-
-So by making sure that your websites are controllable with a default keyboard, you automatically take care of many other special input devices. Read on to learn [how to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/).
+So if your website works with a default keyboard, you automatically support many of these devices, too.
 
 ## Becoming a power user (optional)
 
-Power users know and use their often used applications' keyboard shortcuts: it makes them much faster than average users, as they do not need to switch between keyboard and mouse all the time.
+Power users know the shortcuts of their applications. This makes them faster, as they do not need to switch between keyboard and mouse all the time. So when you optimise a website for motor impaired users, power users benefit as well.
 
-This is a good example of a win-win situation: when you optimise a website for one particular group (for example motor impaired users), you often also optimise it for other groups (for example power users).
-
-For the future, we suggest you try to use keyboard shortcuts instead of your mouse. This way, you will automatically test your own implementations for keyboard only accessibility while developing them.
+Try to use shortcuts instead of your mouse, too. This way, you automatically test your own websites for keyboard accessibility while developing them.
 
 ## You could also be interested in
 
