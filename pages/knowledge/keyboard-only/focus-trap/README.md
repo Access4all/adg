@@ -61,9 +61,3 @@ The trade-off: `Tab` alone never reaches the browser UI. Users need shortcuts li
 - [Custom modal dialog (legacy)](/examples/widgets/dialog/#custom-modal-dialog-legacy) (scripted wrap, this guide)
 - [APG: Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/) (scripted wrap)
 - [There is No Need to Trap Focus on a Dialog Element (CSS-Tricks)](https://css-tricks.com/there-is-no-need-to-trap-focus-on-a-dialog-element/)
-
-## You could also be interested in
-
-- [Dialog widget](/examples/widgets/dialog/)
-- [How to implement websites that are ready for keyboard only usage](/knowledge/keyboard-only/how-to-implement/)
-- [How to browse websites using a keyboard only](/knowledge/keyboard-only/browsing-websites/)
