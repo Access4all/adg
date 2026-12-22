@@ -37,6 +37,15 @@ A tablist allows users to toggle the visibility of content panels. The recommend
 
 For detailed information and implementation examples, see [Tablists](/examples/widgets/tablists).
 
+## Alternatives to dragging
+
+If people can reorder a list by dragging, also offer **Move up** and **Move down** buttons. These let people make the same changes without pressing and holding while moving the pointer. The same buttons can also provide a keyboard alternative.
+
+Check both ways of moving items:
+
+- Use a mouse, pen or touchscreen to move items by clicking or tapping without dragging. See [WCAG 2.2: Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) and [W3C technique G219](https://www.w3.org/WAI/WCAG22/Techniques/general/G219) for examples.
+- Use the keyboard alone to move items. See [WCAG 2.2: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html). A keyboard shortcut alone does not help someone who uses a pointer and cannot drag.
+
 ## Best practices
 
 Regardless of which approach you choose:
