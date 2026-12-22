@@ -1,0 +1,90 @@
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+select {
+  font: inherit;
+}
+
+*:focus-visible {
+  outline: 2px dotted;
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid #000;
+    border-radius: 0;
+    color: #000;
+    background-color: #fff;
+  }
+
+  select:hover,
+  select:open {
+    background-color: lightyellow;
+  }
+
+  ::picker(select) {
+    border: 1px solid #000;
+    color: #000;
+    background-color: #fff;
+  }
+
+  selectedcontent,
+  option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  option {
+    min-height: 32px;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+
+  option:not(:disabled):hover,
+  option:focus-visible {
+    background-color: lightyellow;
+  }
+
+  option:focus-visible {
+    outline-offset: -2px;
+  }
+
+  option:disabled {
+    color: #595959;
+  }
+
+  .swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid;
+    forced-color-adjust: none;
+  }
+
+  .swatch-red {
+    background-color: #c00;
+  }
+
+  .swatch-green {
+    background-color: #080;
+  }
+
+  .swatch-blue {
+    background-color: #00c;
+  }
+
+  .swatch-black {
+    background-color: #000;
+  }
+}

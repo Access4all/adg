@@ -29,6 +29,8 @@ Each group of radio buttons and checkboxes has a surrounding `<fieldset>`/`<lege
 
 As the controls are surrounded with a `<form>` tag, the form can be submitted without hitting the submit button: simply press the `Enter` key while you are focusing a control (except multi line text input and file upload).
 
+If you need a custom design for a `<select>`, you can style the native element, see [Customizable select (or: custom select, styled combobox)](/examples/widgets/select).
+
 In the example, all attributes irrelevant for demonstration purposes (for example `name`) are omitted.
 
 [Example](_examples/generally-good-form)

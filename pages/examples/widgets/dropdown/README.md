@@ -111,7 +111,7 @@ In earlier days, comboboxes (together with some JavaScript) were often used as s
 
 This remains a valid technique up to the present day, and using `<optgroup>`, the dropdown can even be nested to a single level.
 
-As these standard controls' styling capabilities are limited though, they are seldom used nowadays.
+As these standard controls' styling capabilities were limited for a long time, they are seldom used nowadays. Modern browsers offer more options, see [Customizable select (or: custom select, styled combobox)](/examples/widgets/select).
 
 ### Toggle on hover?
 
