@@ -88,8 +88,7 @@ html {
   white-space: nowrap;
   border: 0;
 
-  &:focus,
-  &:focus-visible {
+  &:focus {
     position: fixed;
     z-index: 10000;
     top: 0.75rem;
@@ -111,7 +110,6 @@ html {
   }
 }
 
-#jump-target[tabindex='-1']:focus,
-#jump-target[tabindex='-1']:focus-visible {
+#jump-target[tabindex='-1']:focus {
   outline: none;
 }
