@@ -15,6 +15,8 @@ Best known from search fields (like [Google](https://www.google.com) or [YouTube
 
 We do not call autosuggests "autocompletes" so the difference to HTML's `autocomplete` attribute is obvious.
 
+If users do not need to filter the options, a native `<select>` is the simpler choice, see [Customizable select (or: custom select, styled combobox)](/examples/widgets/select).
+
 ## General requirements
 
 The following requirements are based on well established best practices; unlike most other common widget patterns, the [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices/) do not offer a section about autosuggests.

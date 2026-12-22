@@ -20,6 +20,8 @@ When creating custom widgets, start with semantic HTML and standard form control
 
 This approach ensures that widgets work out of the box for keyboard users and screen reader users, while still allowing complete visual customization.
 
+For example, you can style a native `<select>` instead of rebuilding it, see [Customizable select (or: custom select, styled combobox)](/examples/widgets/select).
+
 ## Using ARIA for complex widgets
 
 For widgets that don't have a direct HTML equivalent (like tablists, accordions, or carousels), ARIA provides the necessary semantic structure. ARIA roles, states, and properties communicate the widget's structure and behavior to assistive technologies.
