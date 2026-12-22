@@ -15,31 +15,34 @@ position: 4
 
 While the following instructions are written specifically for the Windows version of VMware Workstation Pro, they should be applicable in a similar way to the Linux version.
 
-## Preparing the virtual machine
+## Downloading Windows
 
-Before you proceed, be sure you have downloaded a pre-configured VM as described here: [Getting a free Windows virtual machine from Microsoft](/setup/windows/virtual-machines).
-
-Extract the VM to a proper location, for example `C:\Virtual Machines\Accessibility Testing`.
+Before you proceed, be sure you have downloaded a Windows ISO as described here: [Setting up a Windows virtual machine](/setup/windows/virtual-machines).
 
 ## Installing VMware Workstation Pro
 
-Notice: we recommend using [VMware Workstation Pro](https://www.vmware.com/products/workstation-pro.html) in our guide. But there is also [VMware Workstation Player](https://www.vmware.com/products/workstation-player.html): it is cheaper, but has limited functionality, for example it's missing the snapshots feature (see below).
+[VMware Workstation Pro](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) is free of charge and does not need a licence key. To download it, you need to create a free account on [Broadcom](https://www.broadcom.com/). For details, see [Download and license VMware Desktop Hypervisor (Broadcom)](https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hypervisor.html).
 
-After downloading VMware Workstation Pro, installing and launching it:
+Be sure to use version 17.5.2 or newer, as older versions still require a licence.
 
-- Click `Open a virtual machine`, select the `*.ovf` file in the extracted folder, and confirm.
-- Take a snapshot (`Ctrl + Shift + S`).
-    - This allows to easily go back to that state later, meaning you can re-activate the VM's Windows 90-day license again and again.
-    - For more info, see [Understanding snapshots (VMware)](https://www.vmware.com/support/ws5/doc/ws_preserve_sshot_understanding.html).
-- Click `Edit virtual machine settings`.
-    - Go to `Processors & Memory`, then select at least 2000MB of memory.
-    - To be able to connect to the internet, at the bottom of the `Hardware` tab, click `Add`.
-        - From the `Hardware types` list, choose `Network Adapter`, then click `Next`.
-        - Select `NAT: Used to share the host's IP address`, click `Finish`, then `OK`.
+## Creating the virtual machine
+
+After installing and launching VMware Workstation Pro, click `Create a New Virtual Machine` and follow the wizard. The exact wording and order of the steps may differ between versions:
+
+- Select the Windows ISO you have downloaded as installer disc image.
+- If you are asked for the guest operating system, choose `Microsoft Windows` and `Windows 11 x64`.
+- If you are asked for a product key, leave the field empty when using the evaluation version.
+- Choose a proper location, for example `C:\Virtual Machines\Accessibility Testing`.
+- Choose an encryption password and store it safely: it cannot be recovered. The encryption is needed because Windows 11 requires a Trusted Platform Module (TPM), which VMware then adds to the virtual machine automatically.
+- Assign at least 64 GB of disk space, 4 GB of memory and 2 processor cores, as [required by Windows 11 (Microsoft)](https://www.microsoft.com/en-us/windows/windows-11-specifications).
+- Leave the network connection set to `NAT`, so the VM can connect to the internet through your computer.
 
 ## Booting up the VM for the first time
 
-Start the VM. User and password can be found here: [Getting a free Windows virtual machine from Microsoft](/setup/windows/virtual-machines).
+- Start the VM. If you are prompted to press a key to boot from the CD or DVD, click into the VM and do so quickly.
+- Go through the Windows installation process. You set up your own user account along the way; you may need a Microsoft account for this.
+- Once Windows is running, choose `VM` -> `Install VMware Tools` in the menu bar of VMware Workstation Pro, and run the installer inside the VM. This improves display, mouse and keyboard integration.
+- Take a snapshot: `VM` -> `Snapshot` -> `Take Snapshot`. This allows you to easily go back to a clean state later.
 
 ## Improving seamless integration
 

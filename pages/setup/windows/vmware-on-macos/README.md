@@ -21,8 +21,7 @@ After logging in, go to the `Sidebar` -> `Click "Free Software Downloads availab
 After installing and launching you have the option to choose a previously downloaded Windows ISO image or you may also let VMware Fusion download a Windows for you. We recommend the second option because it is the most straightforward one.
 
 - Choose `Get Windows from Microsoft`. Then `Windows Home`. This will download a Windows version for you.
-- If for any reason the second option does not work for you, you can download the Windows ISO from the following URL:
-  [Windows ISO download](https://www.microsoft.com/en-us/software-download/windows11arm64).
+- If for any reason the second option does not work for you, or if you do not have a Windows licence, download a Windows ISO as described here: [Setting up a Windows virtual machine](/setup/windows/virtual-machines).
 
 For both cases go through the default installation process. 
 
