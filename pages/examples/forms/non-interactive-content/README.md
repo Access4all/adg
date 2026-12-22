@@ -94,14 +94,7 @@ This solution looks very easy and as such is tempting: it does not only solve ou
 
 [Example](_examples/additional-content-in-form-labels)
 
-Sadly, browser support is buggy:
-
-- In Firefox this works like a charm (both JAWS and NVDA).
-    - In the example, the radio buttons for place are correctly announced, like "Place of Residence grouping. Urban Area. An area with a dense concentration of buildings ...".
-- In Internet Explorer things are messed up when elements are packed into a `<fieldset>`/`<legend>` structure.
-    - In the example, the radio buttons for place are both announced like "Place of Residence. Name. Please tell us your full name."
-
-What a bummer. This is why we recommend to separate form controls and their `<label>` elements strictly and to use the `for` attribute to connect them.
+However, voice control software like Dragon does not work reliably with [implicit association of labels](https://dev-archive.org/tpgi/should-form-labels-be-wrapped-or-separate). This is why we recommend to separate form controls and their `<label>` elements strictly and to use the `for` attribute to connect them.
 
 And for associating additional content to a control ("Please tell us ..."), we advise to stick to better solutions (if you are really curious and want to learn more about this, skip ahead and read [Placing non-interactive content between form controls](/examples/forms/non-interactive-content)), at least if you are using `<fieldset>`/`<legend>` structures.
 
