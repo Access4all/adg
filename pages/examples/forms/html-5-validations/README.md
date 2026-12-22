@@ -61,11 +61,11 @@ In general though it is better to attach a distinctive validation message to an 
 
 ## Custom patterns need a title
 
-As seen in the example above, it is good practice to provide a human readable explanation of a required `pattern` using the `title` attribute. Its value will be displayed together with the browser's validation error.
-
-Notice that this does not work for other validation types. So for example, it is not possible to override the standard message for inputs that have only a `required` attribute.
+As seen in the example above, it is good practice to provide a human readable explanation of a required `pattern` using the `title` attribute. Its value will be displayed together with the browser's validation error. If `title` is ommitted, only the generic error message is shown:
 
 [Example](_examples/html-5-client-side-validations-with-untitled-pattern)
+
+Notice that this does not work for other validation types. So for example, it is not possible to override the standard message for inputs that have only a `required` attribute.
 
 ## HTML 5 vs. ARIA
 
