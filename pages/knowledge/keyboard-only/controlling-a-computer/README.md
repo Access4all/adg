@@ -81,7 +81,7 @@ Applications often show more shortcuts to the right of their menu items:
 
 In some Windows menus, one character of an item name is __underlined__. Press this key to activate the item while the menu is open.
 
-![Preferences menu of NVDA](_media/preferences-menu-of-nvda.png)
+![Example of a file menu: each item has one underlined character, for example the "S" in "Save"](_media/file-menu-with-quick-keys.png)
 
 macOS menus do not have quick keys. Instead, type the first letters of an item's name to jump to it.
 
