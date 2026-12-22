@@ -203,7 +203,7 @@ const renderToggle = ({ id, label }) =>
   `<li class="disclosure--item"><a class="disclosure--toggle button" href="#${id}">${label}</a></li>`
 
 const renderPanel = ({ id, content }) =>
-  `<div class="disclosure--panel" id="${id}">${content}</div>`
+  `<div class="disclosure--panel" id="${id}" tabindex="-1">${content}</div>`
 
 const renderDisclosure = (
   sections,
