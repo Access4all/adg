@@ -45,7 +45,7 @@ The following lists show some well known shortcuts for Windows and macOS. Simila
 - `Esc`: Cancel something (for example close a dialog without applying changes)
 - `Option + Command + Esc`: Force an application to quit
 
-**Notice:** by default, `Tab` may skip some controls on macOS, for example buttons. To reach them all, turn on "Keyboard navigation" in `System Settings` -> `Keyboard`.
+**Notice:** by default, `Tab` may skip some controls on macOS, for example buttons. To reach more of them, turn on "Keyboard navigation" in `System Settings` -> `Keyboard`. To control the whole system by keyboard, turn on "Full Keyboard Access" in `System Settings` -> `Accessibility` -> `Keyboard`.
 
 Once the focus is in a menu, use the arrow keys to browse it. Press `Enter` (or `Return` on macOS) to activate the focused item.
 
