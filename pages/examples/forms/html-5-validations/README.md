@@ -55,9 +55,9 @@ There is no HTML attribute to mark an input as invalid: the browser determines t
 <input type="text" aria-invalid="true" />
 ```
 
-But please do so only after the user has already interacted with the input: it is annoying to visit a "fresh" form and have all required (but initially empty) fields announced as "invalid" by default.
+But please do so only after the user has already interacted with the input: it is annoying to visit a "fresh" form and have all required (but initially empty) fields announced as "invalid" by default. And once the user has corrected the input, remove the attribute again (or set it to `aria-invalid="false"`).
 
-In general though it is better to attach a distinctive validation message to an invalid input, see [Validation messages](/examples/forms/validation-messages).
+Note that `aria-invalid` only tells screen reader users that an input is invalid, but not why. So always attach a distinctive validation message to an invalid input as well (using `aria-describedby`), see [Validation messages](/examples/forms/validation-messages).
 
 ## Custom patterns need a title
 
@@ -77,11 +77,13 @@ The following example is especially problematic, as the field not only requires 
 
 Many of HTML 5's attributes for client side validation also have a relative `aria-*` attribute.
 
-For example, there is both a `required` and an `aria-required` attribute. Note that `aria-invalid` has no attribute counterpart in HTML, though: the browser exposes the validity of an input to screen readers on its own.
+For example, there is both a `required` and an `aria-required` attribute.
 
 This is due to the fact that the ARIA attributes have been introduced much longer ago to allow developers to mark form controls as required (or invalid, or whatever). Meanwhile, many of those ARIA attributes have found their way into the official HTML specification.
 
 Both attribute types in general trigger the same screen reader announcements. Their main difference is that HTML 5 attributes also trigger client side validation in the browser, while the ARIA attributes do not.
+
+An exception is `aria-invalid`: it has no attribute counterpart in HTML, as the browser determines the validity of an input itself. Whether and when browsers expose this validity to screen readers varies, though (see "Browser differences" above).
 
 In the following example, both HTML 5 (`required`) and ARIA (`aria-required`) validations are present. Do you spot the differences in screen reader and browser behaviour?
 
