@@ -29,7 +29,7 @@ Most browser / screen reader combinations announce both the table's column and r
 
 > Insurance. DHL. checkbox not checked.
 
-But VoiceOver on macOS does only announce the row headers:
+In the following VoiceOver/macOS announcement, neither table header is read:
 
 > unticked, tickbox
 
