@@ -52,7 +52,7 @@ Our examples above are very simple and created mainly to demonstrate screen read
 
 ### Visual enhancements
 
-For example, add colours and other visual attributes to invalid fields, for example a thick coloured border, a decent background colour, etc.
+For example, add colours and other visual attributes to invalid fields, for example a thick coloured border, a decent background colour, etc. These must complement, not replace, the textual validation message: never rely on colour alone (see WCAG 1.4.1 "Use of Color").
 
 Graphical icons can be a useful indicator, too, for example a fancy exclamation mark.
 
