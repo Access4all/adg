@@ -40,7 +40,7 @@ After installing and launching VMware Workstation Pro, click `Create a New Virtu
 ## Booting up the VM for the first time
 
 - Start the VM. If you are prompted to press a key to boot from the CD or DVD, click into the VM and do so quickly.
-- Go through the Windows installation process. You set up your own user account along the way; you may need a Microsoft account for this.
+- Go through the Windows installation process. You set up your own user account along the way. For the evaluation version, you need a Microsoft account for this.
 - Once Windows is running, choose `VM` -> `Install VMware Tools` in the menu bar of VMware Workstation Pro, and run the installer inside the VM. This improves display, mouse and keyboard integration.
 - Take a snapshot: `VM` -> `Snapshot` -> `Take Snapshot`. This allows you to easily go back to a clean state later.
 

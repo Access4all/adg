@@ -18,16 +18,16 @@ After logging in, go to the `Sidebar` -> `Click "Free Software Downloads availab
 
 ![VMware Fusion downlaod](_media/vmware-download.png)
 
-After installing and launching you have the option to choose a previously downloaded Windows ISO image or you may also let VMware Fusion download a Windows for you. We recommend the second option because it is the most straightforward one.
+After installing and launching, there are two ways to get Windows:
 
-- Choose `Get Windows from Microsoft`. Then `Windows Home`. This will download a Windows version for you.
-- If for any reason the second option does not work for you, or if you do not have a Windows licence, download a Windows ISO as described here: [Setting up a Windows virtual machine](/setup/windows/virtual-machines).
+- **With a Windows licence, on a Mac with Apple silicon:** Let VMware Fusion download Windows for you, which is the most straightforward way. Choose `Get Windows from Microsoft`, then `Windows Home`.
+- **Free of charge, or on a Mac with an Intel processor:** Download a Windows ISO as described here: [Setting up a Windows virtual machine](/setup/windows/virtual-machines). Then choose this ISO in VMware Fusion.
 
 For both cases go through the default installation process. 
 
 ## Booting up the VM for the first time
 
-You need to have a Microsoft account. For Windows Home, you can just create an outlook address and log into Windows with that one.
+You need to have a Microsoft account. If you do not have one, you can just create an outlook address and log into Windows with that one.
 You might be prompted to allow internet. For internet access you need to install VMware Tools. 
 - Go to `Virtual Machine` -> `Install VMware Tools` in the menu bar of VMware Fusion.
 
