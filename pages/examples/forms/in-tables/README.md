@@ -33,7 +33,7 @@ In the following VoiceOver/macOS announcement, neither table header is read:
 
 > unticked, tickbox
 
-In addition, selection via voice control software does not work.
+The insurance checkboxes and comment fields have no accessible names, so users cannot select them by name with voice control.
 
 ## No, real labels!
 
