@@ -25,15 +25,15 @@ So take a look at the following example and try to navigate it using the `Tab` k
 
 [Example](_examples/form-controls-without-labels-in-a-table)
 
-Firefox announces both the table's column and row headers like a charm in focus mode. For example, when focusing the "insurance" checkbox in the row "DHL":
+Most browser / screen reader combinations announce both the table's column and row headers like a charm in focus mode. For example, when focusing the "insurance" checkbox in the row "DHL":
 
 > Insurance. DHL. checkbox not checked.
 
-But Internet Explorer does only announce the row headers:
+But VoiceOver on macOS does only announce the row headers:
 
-> DHL. checkbox not checked.
+> unticked, tickbox
 
-What a bummer.
+In addition, selection via voice control software does not work.
 
 ## No, real labels!
 
@@ -41,7 +41,7 @@ We can fix this by simply adding real `<label>` elements for each form control, 
 
 [Example](_examples/form-controls-with-labels-in-a-table)
 
-This makes the whole thing work in both Firefox and Internet Explorer, at least more or less: JAWS seems to have some troubles announcing the row headers in focus mode. But all in all, it is acceptable.
+This makes the whole thing work more reliably.
 
 ## Optional: alternative using ARIA?
 
