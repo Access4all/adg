@@ -56,7 +56,7 @@ For example, add colours and other visual attributes to invalid fields, for exam
 
 Graphical icons can be a useful indicator, too, for example a fancy exclamation mark.
 
-To avoid highlighting fields before the user has had a chance to fill them in, style them with the CSS `:user-invalid` pseudo-class rather than `:invalid`. For a walkthrough with a live demo, see [Accessible form errors with plain HTML and a little JavaScript](https://kokybiskasvetaine.lt/dev/accessible-form-errors/).
+To avoid highlighting fields before the user has had a chance to fill them in, style them with the CSS [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid) pseudo-class rather than `:invalid`.
 
 ### Meaningfulness of messages
 
