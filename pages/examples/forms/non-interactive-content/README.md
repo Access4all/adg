@@ -100,8 +100,6 @@ And for associating additional content to a control ("Please tell us ..."), we a
 
 ### More than one label per input
 
-It is perfectly valid HTML to associate more than a single `<label>` element to an input. But Internet Explorer sadly connects only one of them, resulting in incomplete desktop screen reader announcements.
-
-So the following is not a recommended solution:
+It is perfectly valid HTML to associate more than a single `<label>` element to an input:
 
 [Example](_examples/associating-content-to-form-inputs-using-multiple-labels)
