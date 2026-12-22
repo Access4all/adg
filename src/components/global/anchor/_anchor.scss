@@ -42,12 +42,6 @@ a.anchor-link {
     vertical-align: baseline;
   }
 
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
-
   // Shown on hover and keyboard focus only. Touch devices can't hover, so the
   // link stays visible there.
   @media (hover: hover) {
