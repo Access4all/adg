@@ -59,6 +59,8 @@ But please do so only after the user has already interacted with the input: it i
 
 Note that `aria-invalid` only tells screen reader users that an input is invalid, but not why. So always attach a distinctive validation message to an invalid input as well (using `aria-describedby`), see [Validation messages](/examples/forms/validation-messages).
 
+To avoid highlighting fields before the user has interacted with them, style them with the CSS [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid) pseudo-class rather than `:invalid`. Note that visual styling must complement, not replace, a textual validation message (colour alone is not sufficient, see WCAG 1.4.1).
+
 ## Custom patterns need a title
 
 As seen in the example above, it is good practice to provide a human readable explanation of a required `pattern` using the `title` attribute. Its value will be displayed together with the browser's validation error.
