@@ -16,7 +16,7 @@ We use a bunch of nice Open Source tools to make collaboration of both developer
 - All contents are written in clean and sexy Markdown, see [Markdown (Wikipedia.org)](https://en.wikipedia.org/wiki/Markdown).
   - We use the [markdown-it](https://markdown-it.github.io/) parser to have some additional parsing features available.
   - A table of content can be inserted in any README.md via `[[_TOC_]]` placeholder.
-  - Cards linking to recommended pages can be inserted via `[[_RECOMMENDED_PAGES_]]` placeholder. Define the pages in the front matter (`text` is optional and defaults to the page's `card_text` or lead):
+  - Cards linking to recommended pages can be inserted via `[[_RECOMMENDED_PAGES_]]` placeholder. Define the pages in the front matter (`text` is optional and defaults to the page's `card_text` or lead; a short `text` is recommended since leads can be long):
 
     ```yaml
     recommended_pages:
