@@ -209,7 +209,7 @@ export default rootDir => filePath => {
                         ? `<img src="/${path.relative(
                             path.join(rootDir, 'pages'),
                             example.code.preview
-                          )}" alt="Preview">`
+                          )}" alt="">`
                         : ''
                     }`
                   }

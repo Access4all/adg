@@ -47,19 +47,19 @@ A few notes though:
 - Some screen readers announce both an input's name and validation error, others only announce the validation error.
     - The latter case is a minor inconvenience, as the user may have to find out the input's name manually (which is easy, but still an annoyance).
 
-## Using the invalid attribute
+## Using the aria-invalid attribute
 
-If you like, you can manually set the attribute `invalid` to an invalid input:
+There is no HTML attribute to mark an input as invalid: the browser determines the validity itself, based on attributes like `required` or `pattern`. If you like, you can manually set the attribute `aria-invalid="true"` to an invalid input:
 
 ```html
-<input type="text" invalid />
+<input type="text" aria-invalid="true" />
 ```
 
-But please do so only after the user has already interacted with the input: it is annoying to visit a "fresh" form and have all required (but initially empty) fields announced as "invalid" by default.
+But please do so only after the user has already interacted with the input: it is annoying to visit a "fresh" form and have all required (but initially empty) fields announced as "invalid" by default. And once the user has corrected the input, remove the attribute again (or set it to `aria-invalid="false"`).
+
+Note that `aria-invalid` only tells screen reader users that an input is invalid, but not why. So always attach a distinctive validation message to an invalid input as well (using `aria-describedby`), see [Validation messages](/examples/forms/validation-messages).
 
 To avoid highlighting fields before the user has interacted with them, style them with the CSS [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid) pseudo-class rather than `:invalid`. Note that visual styling must complement, not replace, a textual validation message (colour alone is not sufficient, see WCAG 1.4.1).
-
-In general though it is better to attach a distinctive validation message to an invalid input, see [Validation messages](/examples/forms/validation-messages).
 
 ## Custom patterns need a title
 
@@ -79,11 +79,13 @@ The following example is especially problematic, as the field not only requires 
 
 Many of HTML 5's attributes for client side validation also have a relative `aria-*` attribute.
 
-For example, there is both a `required` and an `aria-required` attribute, as well as `invalid` and `aria-invalid`.
+For example, there is both a `required` and an `aria-required` attribute.
 
 This is due to the fact that the ARIA attributes have been introduced much longer ago to allow developers to mark form controls as required (or invalid, or whatever). Meanwhile, many of those ARIA attributes have found their way into the official HTML specification.
 
 Both attribute types in general trigger the same screen reader announcements. Their main difference is that HTML 5 attributes also trigger client side validation in the browser, while the ARIA attributes do not.
+
+An exception is `aria-invalid`: it has no attribute counterpart in HTML, as the browser determines the validity of an input itself. Whether and when browsers expose this validity to screen readers varies, though (see "Browser differences" above).
 
 In the following example, both HTML 5 (`required`) and ARIA (`aria-required`) validations are present. Do you spot the differences in screen reader and browser behaviour?
 
