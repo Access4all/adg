@@ -16,6 +16,14 @@ We use a bunch of nice Open Source tools to make collaboration of both developer
 - All contents are written in clean and sexy Markdown, see [Markdown (Wikipedia.org)](https://en.wikipedia.org/wiki/Markdown).
   - We use the [markdown-it](https://markdown-it.github.io/) parser to have some additional parsing features available.
   - A table of content can be inserted in any README.md via `[[_TOC_]]` placeholder.
+  - Cards linking to recommended pages can be inserted via `[[_RECOMMENDED_PAGES_]]` placeholder. Define the pages in the front matter (`text` is optional and defaults to the page's `card_text` or lead):
+
+    ```yaml
+    recommended_pages:
+      - url: /knowledge/keyboard-only/browsing-websites/
+        text: "Learn how to use a website with a keyboard only."
+    ```
+
 - Thanks to [Netlify](https://www.netlify.com/), the final page is deployed automatically.
 - The search is generously sponsored by [Site Search 360](https://sitesearch360.com/). Thanks, guys!
 

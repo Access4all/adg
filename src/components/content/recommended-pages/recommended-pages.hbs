@@ -1,0 +1,11 @@
+<div class="cardmenu-default">
+  <ul class="cardmenu--list">
+    {{#each pages}}
+      <li class="cardmenu--list--item">
+        <a class="cardmenu--card--link" href="/{{url}}">
+          {{> "content/cardmenu/cardmenu-card" }}
+        </a>
+      </li>
+    {{/each}}
+  </ul>
+</div>
