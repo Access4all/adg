@@ -13,7 +13,7 @@ position: 2
 
 We recommend the evaluation version of Windows 11 Enterprise. It is free, runs for 90 days, and does not need a product key.
 
-- Go to [Windows 11 Enterprise (Microsoft Evaluation Center)](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise). You may be asked to register before downloading.
+- Go to [Windows 11 Enterprise (Microsoft Evaluation Center)](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise). You need to fill in a short registration form before downloading.
 - Choose the ISO that matches the processor of your computer:
     - **x64** for most Windows and Linux computers, and for Macs with an Intel processor.
     - **Arm64** for Macs with Apple silicon (M1 or newer), and for Windows computers with an Arm processor.

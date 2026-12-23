@@ -23,7 +23,7 @@ Before you proceed, be sure you have downloaded a Windows ISO as described here:
 
 [VMware Workstation Pro](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) is free of charge and does not need a licence key. To download it, you need to create a free account on [Broadcom](https://www.broadcom.com/). For details, see [Download and license VMware Desktop Hypervisor (Broadcom)](https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hypervisor.html).
 
-Be sure to use version 17.5.2 or newer, as older versions still require a licence.
+Be sure to use version 17.5.2 or newer, as older versions still require a licence. Newer versions are named after their release date, for example 25H2.
 
 ## Creating the virtual machine
 
@@ -33,9 +33,10 @@ After installing and launching VMware Workstation Pro, click `Create a New Virtu
 - If you are asked for the guest operating system, choose `Microsoft Windows` and `Windows 11 x64`.
 - If you are asked for a product key, leave the field empty when using the evaluation version.
 - Choose a proper location, for example `C:\Virtual Machines\Accessibility Testing`.
-- Choose an encryption password and store it safely: it cannot be recovered. The encryption is needed because Windows 11 requires a Trusted Platform Module (TPM), which VMware then adds to the virtual machine automatically.
-- Assign at least 64 GB of disk space, 4 GB of memory and 2 processor cores, as [required by Windows 11 (Microsoft)](https://www.microsoft.com/en-us/windows/windows-11-specifications).
-- Leave the network connection set to `NAT`, so the VM can connect to the internet through your computer.
+- Choose to encrypt only the files needed to support a TPM, which is faster than encrypting all files. The encryption is needed because Windows 11 requires a Trusted Platform Module (TPM), which VMware then adds to the virtual machine automatically.
+- Choose an encryption password and store it safely: it cannot be recovered. Optionally, let VMware remember it in the Windows Credential Manager.
+- Assign at least 64 GB of disk space, as [required by Windows 11 (Microsoft)](https://www.microsoft.com/en-us/windows/windows-11-specifications).
+- On the last page, click `Customize Hardware` and make sure the VM has at least 4 GB of memory and 2 processor cores. Leave the network connection set to `NAT`, so the VM can connect to the internet through your computer.
 
 ## Booting up the VM for the first time
 

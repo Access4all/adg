@@ -23,7 +23,7 @@ After installing and launching, there are two ways to get Windows:
 - **With a Windows licence, on a Mac with Apple silicon:** Let VMware Fusion download Windows for you, which is the most straightforward way. Choose `Get Windows from Microsoft`, then `Windows Home`.
 - **Free of charge, or on a Mac with an Intel processor:** Download a Windows ISO as described here: [Setting up a Windows virtual machine](/setup/windows/virtual-machines). Then choose this ISO in VMware Fusion.
 
-For both cases go through the default installation process. 
+For both cases go through the default installation process. When you are asked for encryption, choose to encrypt only the files needed to support a TPM, and let VMware Fusion generate a password and store it in the Keychain. The encryption is needed because Windows 11 requires a Trusted Platform Module (TPM), which VMware Fusion then adds to the virtual machine automatically.
 
 ## Booting up the VM for the first time
 
