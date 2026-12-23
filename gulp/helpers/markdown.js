@@ -11,6 +11,7 @@ import responsive from '@gerhobbelt/markdown-it-responsive'
 import replacements from 'markdown-it-replacements'
 import toc from 'markdown-it-toc-done-right'
 import * as examples from './examples.js'
+import { RECOMMENDED_PAGES_MARKER } from './recommended-pages.js'
 
 const plugins = {
   iterator,
@@ -294,6 +295,38 @@ export default rootDir => filePath => {
             return false
           })
         })
+      })
+      .use(() => {
+        // Replace `[[_RECOMMENDED_PAGES_]]` placeholder with a marker
+        // The cards are rendered later since the other pages are not known yet
+        markdown.block.ruler.before(
+          'paragraph',
+          'recommended_pages',
+          (state, startLine, endLine, silent) => {
+            const line = state.src
+              .slice(
+                state.bMarks[startLine] + state.tShift[startLine],
+                state.eMarks[startLine]
+              )
+              .trim()
+
+            if (line !== '[[_RECOMMENDED_PAGES_]]') {
+              return false
+            }
+
+            if (silent) {
+              return true
+            }
+
+            const token = state.push('html_block', '', 0)
+
+            token.content = `${RECOMMENDED_PAGES_MARKER}\n`
+            token.map = [startLine, startLine + 1]
+            state.line = startLine + 1
+
+            return true
+          }
+        )
       })
       .use(plugins.toc, {
         level: 2,

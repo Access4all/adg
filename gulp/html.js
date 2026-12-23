@@ -15,6 +15,10 @@ import markdownFactory from './helpers/markdown.js'
 import { generateTags } from './helpers/metatags.js'
 import Feed from './helpers/rss.js'
 import {
+  getRecommendedPages,
+  splitAtMarker
+} from './helpers/recommended-pages.js'
+import {
   getGitMetadata,
   getRecentlyUpdatedPages
 } from './helpers/recent-changes.js'
@@ -276,6 +280,8 @@ export default (config, cb) => {
                   })
                 : []
 
+            const recommendedPages = getRecommendedPages(file, files)
+
             file.data = Object.assign({}, file.data, {
               changed: dateChanged,
               showPageMetaInfo,
@@ -293,6 +299,13 @@ export default (config, cb) => {
                   }))
                 : subPages,
               recentlyUpdatedPages,
+              recommendedPages:
+                recommendedPages.length > 0
+                  ? {
+                      pages: recommendedPages,
+                      ...splitAtMarker(file.contents)
+                    }
+                  : null,
               metatags: generateTags(metatagsData),
               breadcrumb: breadcrumb.sort((a, b) => {
                 return a.url.length - b.url.length

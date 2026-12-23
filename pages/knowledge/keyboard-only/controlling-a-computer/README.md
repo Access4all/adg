@@ -1,6 +1,11 @@
 ---
 navigation_title: "Controlling a computer"
 position: 1
+recommended_pages:
+  - url: /knowledge/keyboard-only/browsing-websites/
+    text: "Learn how to use a website with a keyboard only."
+  - url: /knowledge/keyboard-only/how-to-implement/
+    text: "Learn how to make your website ready for keyboard only usage."
 ---
 
 # Controlling a computer with a keyboard only
@@ -9,30 +14,7 @@ position: 1
 
 Do you want to make a website work without a mouse? Then start here:
 
-<div class="cardmenu-default">
-<ul class="cardmenu--list">
-  <li class="cardmenu--list--item">
-    <a class="cardmenu--card--link" href="/knowledge/keyboard-only/browsing-websites/">
-      <span class="cardmenu--card cardmenu--card-default">
-        <span class="cardmenu--card--inner">
-          <strong class="cardmenu--card--label">Browsing websites</strong>
-          <span class="cardmenu--card--lead">Learn how to use a website with a keyboard only.</span>
-        </span>
-      </span>
-    </a>
-  </li>
-  <li class="cardmenu--list--item">
-    <a class="cardmenu--card--link" href="/knowledge/keyboard-only/how-to-implement/">
-      <span class="cardmenu--card cardmenu--card-default">
-        <span class="cardmenu--card--inner">
-          <strong class="cardmenu--card--label">How to implement</strong>
-          <span class="cardmenu--card--lead">Learn how to make your website ready for keyboard only usage.</span>
-        </span>
-      </span>
-    </a>
-  </li>
-</ul>
-</div>
+[[_RECOMMENDED_PAGES_]]
 
 [[_TOC_]]
 
