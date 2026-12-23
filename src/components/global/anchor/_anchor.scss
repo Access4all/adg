@@ -1,10 +1,55 @@
-a.anchor-link {
-  position: absolute;
-  text-decoration: none;
-  top: 0;
-  left: -1em;
-}
-
 .anchor-surround {
   position: relative;
+}
+
+// The link sits left of the heading. It takes over the heading's font so the
+// `#` shares the baseline of the heading's first line.
+a.anchor-link {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 24px;
+  margin-right: 4px;
+  color: var(--theme-color-dark, #{$c-font});
+  text-align: center;
+  text-decoration: none;
+
+  .anchor-surround:has(> h2) > & {
+    @include h2;
+  }
+
+  .anchor-surround:has(> h3) > & {
+    @include h3;
+  }
+
+  .anchor-surround:has(> h4) > & {
+    @include h4;
+  }
+
+  .anchor-surround:has(> h5) > & {
+    @include h5;
+  }
+
+  .anchor-surround:has(> h6) > & {
+    @include h6;
+  }
+
+  > [aria-hidden] {
+    font-size: clamp(1rem, 0.5em, 1.5rem);
+    line-height: 1;
+    vertical-align: baseline;
+  }
+
+  // Shown on hover and keyboard focus only. Touch devices can't hover, so the
+  // link stays visible there.
+  @media (hover: hover) {
+    opacity: 0;
+
+    .anchor-surround:hover > &,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
 }
