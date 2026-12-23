@@ -73,10 +73,6 @@ Again, a screen reader will announce:
 
 ## Peculiarities and side effects
 
-### Differences between browsers
-
-While Firefox respects `aria-label` and `aria-labelledby` in both browse and focus mode, Internet Explorer only respects it in focus mode.
-
 ### Text not searchable
 
 Text added with `aria-label` is not searchable in browsers. This is confusing to screen reader users, as they are not aware of any difference between "normal" text and `aria-label` text. The same applies for text hidden with `display: none` but referenced using `aria-labelledby`.

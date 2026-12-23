@@ -51,7 +51,7 @@ The value of `aria-describedby` can contain more than a single ID. Each referenc
 
 ### Browse vs. focus mode
 
-Both Firefox and Internet Explorer respect `aria-describedby` only in focus mode. As such, it does not make sense to add it to non-focusable elements.
+In some browser / screen reader combinations, `aria-describedby` is respected only in focus mode. Specifically, JAWS announces it in browse mode with Chrome and Firefox, but not with Edge. NVDA does not announce it in browse mode in any tested browser. As such, it does not make sense to add it to non-focusable elements.
 
 ### Differences between screen readers
 
