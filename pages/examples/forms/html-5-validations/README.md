@@ -57,6 +57,8 @@ If you like, you can manually set the attribute `invalid` to an invalid input:
 
 But please do so only after the user has already interacted with the input: it is annoying to visit a "fresh" form and have all required (but initially empty) fields announced as "invalid" by default.
 
+To avoid highlighting fields before the user has interacted with them, style them with the CSS [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid) pseudo-class rather than `:invalid`. Note that visual styling must complement, not replace, a textual validation message (colour alone is not sufficient, see WCAG 1.4.1).
+
 In general though it is better to attach a distinctive validation message to an invalid input, see [Validation messages](/examples/forms/validation-messages).
 
 ## Custom patterns need a title

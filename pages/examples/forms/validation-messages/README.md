@@ -56,8 +56,6 @@ For example, add colours and other visual attributes to invalid fields, for exam
 
 Graphical icons can be a useful indicator, too, for example a fancy exclamation mark.
 
-To avoid highlighting fields before the user has had a chance to fill them in, style them with the CSS [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid) pseudo-class rather than `:invalid`.
-
 ### Meaningfulness of messages
 
 It is also important to provide users with meaningful messages that help them fixing their input: while "Incorrect input format" is not very helpful for a date input, something like "Please enter in format YYYY/MM/DD" is much better.
