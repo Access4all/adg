@@ -138,6 +138,14 @@ gulp.task(
         })
         .pipe(changed('./dist'))
         .pipe(gulp.dest('./dist'))
+    },
+    function robots() {
+      return gulp
+        .src(['./src/robots.txt'], {
+          base: './src'
+        })
+        .pipe(changed('./dist'))
+        .pipe(gulp.dest('./dist'))
     }
   )
 )
@@ -284,7 +292,9 @@ gulp.task(
         // assets
         './src/assets/img/**/*',
         // static
-        './pages/{,**/}_static/**/*'
+        './pages/{,**/}_static/**/*',
+        // robots.txt
+        './src/robots.txt'
       ],
       gulp.series('media:copy')
     )
